@@ -31,10 +31,15 @@ router.post(
     .isLength({ max: 100 })
     .withMessage("Email cannot exceed 100 characters"),
 
-  // Validate password
+    // Validate password
   body("password")
+    .isString()
+    .withMessage("Password must be text")
+    .bail()
     .isLength({ min: 8 })
-    .withMessage("Password must be at least 8 characters long"),
+    .withMessage("Password must be at least 8 characters long")
+    .custom((value) => Buffer.byteLength(value) <= 72)
+    .withMessage("Password is too long"),
 
   signup
 );
@@ -49,9 +54,14 @@ router.post(
     .isEmail()
     .withMessage("Please provide a valid email"),
 
-  body("password")
+    body("password")
+    .isString()
+    .withMessage("Password must be text")
+    .bail()
     .notEmpty()
-    .withMessage("Password is required"),
+    .withMessage("Password is required")
+    .custom((value) => Buffer.byteLength(value) <= 72)
+    .withMessage("Password is too long"),
 
   login
 );
