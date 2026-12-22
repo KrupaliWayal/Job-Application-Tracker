@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 
 // Define the structure of a User
@@ -7,7 +6,8 @@ const userSchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true
+      trim: true,
+      maxlength: 50
     },
 
     email: {
@@ -15,7 +15,8 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
       lowercase: true,
-      trim: true
+      trim: true,
+      maxlength: 100
     },
 
     password: {
