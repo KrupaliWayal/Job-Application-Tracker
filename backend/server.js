@@ -2,8 +2,10 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
+
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const applicationRoutes = require("./routes/applicationRoutes");
 
 // Load environment variables
 dotenv.config();
@@ -14,9 +16,10 @@ const app = express();
 // Middleware
 app.use(express.json());
 
-// Authentication Routes
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/applications", applicationRoutes);
 
 // Test route
 app.get("/", (req, res) => {
@@ -26,7 +29,6 @@ app.get("/", (req, res) => {
 // Connect to MongoDB and start server
 const startServer = async () => {
   try {
-    // Check environment variables
     if (!process.env.MONGO_URI) {
       throw new Error("MONGO_URI is missing in .env");
     }
@@ -35,10 +37,8 @@ const startServer = async () => {
       throw new Error("JWT_SECRET is missing in .env");
     }
 
-    // Connect to MongoDB
     await connectDB();
 
-    // Start Express server
     const PORT = process.env.PORT || 5000;
 
     app.listen(PORT, () => {
