@@ -22,3 +22,4 @@ a { color:var(--accent); }
 h3, .list p { margin:0; }
 .notes { white-space:pre-wrap; }
 .error { color:#d14343; margin:0; }
+main { width: 100%; grid-template-columns: minmax(0, 1fr); }

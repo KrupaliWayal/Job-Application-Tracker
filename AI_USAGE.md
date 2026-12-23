@@ -22,3 +22,11 @@
 - Bug I found while testing: Pagination first had no effect because the code was in getApplicationById instead of getApplications. I fixed it.
 - What I tested: limit=2 returned at most 2; a long password returned 400; a deleted user's token returned 401.
 - Final outcome: All three fixes work.
+
+## Task 4: Review of the React frontend
+- What I asked Code0: To find bugs, missing loading or error states and token problems, without changing code.
+- What it produced: No high-severity bug; some medium and low issues.
+- What I changed: Added a "Deleting…" state and disabled Delete during the request.
+- What I tested: With Slow 4G, the button showed "Deleting…", the item was deleted and the list reloaded.
+- Known limitations: Token is stored in localStorage; logout is not synced between tabs; an expired token is detected only on the next API call; search and form inputs have no frontend length limits.
+- Final outcome: Delete now shows progress while the request runs.

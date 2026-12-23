@@ -1,6 +1,16 @@
+import { useState } from "react";
+
 const showDate = (value) => (value ? new Date(value).toLocaleDateString("en-IN", { timeZone: "UTC" }) : "Not set");
 
 export default function ApplicationList({ applications, onEdit, onDelete }) {
+  const [deletingId, setDeletingId] = useState(null);
+
+  const handleDelete = async (app) => {
+    setDeletingId(app._id);
+    await onDelete(app);
+    setDeletingId(null);
+  };
+
   return (
     <ul className="list">
       {applications.map((app) => (
@@ -13,7 +23,9 @@ export default function ApplicationList({ applications, onEdit, onDelete }) {
           </div>
           <div className="row">
             <button className="secondary" onClick={() => onEdit(app)}>Edit</button>
-            <button className="secondary" onClick={() => onDelete(app)}>Delete</button>
+            <button className="secondary" disabled={deletingId !== null} onClick={() => handleDelete(app)}>
+              {deletingId === app._id ? "Deleting…" : "Delete"}
+            </button>
           </div>
         </li>
       ))}
