@@ -62,7 +62,7 @@ Debugging note: the tests first failed to connect because of a Jest and MongoDB 
 ![Add application](screenshots/form.png)
 
 ## AI development experience
-I used Code0 mainly to explain and review my code. I checked its findings myself before changing anything. I also used ChatGPT and Claude: ChatGPT guided the backend, and Claude helped with fixes, the frontend, tests and this README.
+I used Code0 to understand, review and improve different parts of the application. I reviewed its suggestions, verified the changes and tested the relevant functionality before accepting them.
 
 Code0 tasks (full log in [AI_USAGE.md](AI_USAGE.md)):
 1. Reviewed backend startup flow and moved database error handling to `server.js`.
