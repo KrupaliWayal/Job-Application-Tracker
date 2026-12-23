@@ -14,3 +14,11 @@
 - What I tested: Long name returned 400, normal signup 201, wrong password attempts 1-5 returned 401 and the 6th returned 429.
 - What I left for later: Token check for deleted users, stronger password rules, JWT claim checks, login timing.
 - Final outcome: Both fixes work as expected.
+
+## Task 3: Security review of application APIs
+- What I asked Code0: To check for cross-user access and missing validation, without changing code.
+- What it produced: No confirmed cross-user issue; found missing pagination, password limits and a missing user check.
+- What I changed: Added pagination, password type and length checks, and a user-exists check.
+- Bug I found while testing: Pagination first had no effect because the code was in getApplicationById instead of getApplications. I fixed it.
+- What I tested: limit=2 returned at most 2; a long password returned 400; a deleted user's token returned 401.
+- Final outcome: All three fixes work.
